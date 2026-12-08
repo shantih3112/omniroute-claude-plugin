@@ -18,21 +18,21 @@
   },
 
   "apningstider": {
-    "_lesmeg": "Når ukeoversikten er bekreftet: fyll ut «uke» med sju dager og sett «bekreftet» til true. Da vises tabellen, og tidene legges inn for Google.",
-    "bekreftet": false,
+    "_lesmeg": "«uke»: kafé og bar per dag, skrevet som 09–19. Tomt felt betyr stengt. Med «bekreftet»: true vises tabellen og tidene legges inn for Google.",
+    "bekreftet": true,
     "kort": [
-      { "navn": "Kafé", "tid": "til kl. 17" },
-      { "navn": "Bar", "tid": "onsdag til lørdag fra kl. 17" }
+      { "navn": "Kafé", "tid": "hver dag 09–19" },
+      { "navn": "Bar", "tid": "onsdag til lørdag 20–03" }
     ],
-    "merknad": "Fullstendige åpningstider kommer snart.",
+    "merknad": "Baren stenger kl. 03 natt til torsdag, fredag, lørdag og søndag.",
     "uke": [
-      { "dag": "Mandag", "kode": "Mo", "fra": "", "til": "" },
-      { "dag": "Tirsdag", "kode": "Tu", "fra": "", "til": "" },
-      { "dag": "Onsdag", "kode": "We", "fra": "", "til": "" },
-      { "dag": "Torsdag", "kode": "Th", "fra": "", "til": "" },
-      { "dag": "Fredag", "kode": "Fr", "fra": "", "til": "" },
-      { "dag": "Lørdag", "kode": "Sa", "fra": "", "til": "" },
-      { "dag": "Søndag", "kode": "Su", "fra": "", "til": "" }
+      { "dag": "Mandag", "kode": "Mo", "kafe": "09–19", "bar": "" },
+      { "dag": "Tirsdag", "kode": "Tu", "kafe": "09–19", "bar": "" },
+      { "dag": "Onsdag", "kode": "We", "kafe": "09–19", "bar": "20–03" },
+      { "dag": "Torsdag", "kode": "Th", "kafe": "09–19", "bar": "20–03" },
+      { "dag": "Fredag", "kode": "Fr", "kafe": "09–19", "bar": "20–03" },
+      { "dag": "Lørdag", "kode": "Sa", "kafe": "09–19", "bar": "20–03" },
+      { "dag": "Søndag", "kode": "Su", "kafe": "09–19", "bar": "" }
     ]
   },
 
@@ -71,7 +71,7 @@
       {
         "id": "kafe",
         "tittel": "Kafé",
-        "tid": "Til kl. 17",
+        "tid": "Hver dag 09–19",
         "ingress": "Kaffe, te og bakst, og mat og desserter fra eget kjøkken.",
         "grupper": [
           {
@@ -106,7 +106,7 @@
       {
         "id": "bar",
         "tittel": "Bar",
-        "tid": "Onsdag til lørdag fra kl. 17",
+        "tid": "Onsdag til lørdag 20–03",
         "ingress": "Cocktails, vin og øl, og et ordentlig alkoholfritt utvalg.",
         "grupper": [
           {

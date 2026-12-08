@@ -18,7 +18,7 @@ const hash = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(R
 
 // Sidene og adressene deres (samme som dagens nettside)
 const SIDER = [
-  { id: 'forside', sti: '/', tittel: 'BAHA – kafé og bar i Nygaardsgata, Fredrikstad', beskrivelse: 'BAHA i Nygaardsgata 45 i Fredrikstad sentrum: kafé på dagen, bar fra kl. 17 og etter hvert DJ og dansegulv i helgene. Se menyen eller bestill bord.' },
+  { id: 'forside', sti: '/', tittel: 'BAHA – kafé og bar i Nygaardsgata, Fredrikstad', beskrivelse: 'BAHA i Nygaardsgata 45 i Fredrikstad sentrum: kafé på dagen, bar onsdag til lørdag fra kl. 20 og etter hvert DJ og dansegulv i helgene. Se menyen eller bestill bord.' },
   { id: 'meny', sti: '/meny/', navn: 'Meny', tittel: 'Meny – BAHA kafé og bar, Fredrikstad', beskrivelse: 'Kafémeny og drikkekart for BAHA i Nygaardsgata 45, Fredrikstad. Kaffe, mat og desserter fra eget kjøkken, og cocktails, vin og øl om kvelden.' },
   { id: 'hva-skjer', sti: '/hva-skjer/', navn: 'Hva skjer', tittel: 'Hva skjer på BAHA – Fredrikstad', beskrivelse: 'Julebord, selskap, DJ og det som skjer på BAHA i Nygaardsgata 45, Fredrikstad.' },
   { id: 'besok', sti: '/besok/', navn: 'Besøk oss', tittel: 'Besøk BAHA – Nygaardsgata 45, Fredrikstad', beskrivelse: 'Adresse, kart, veibeskrivelse og åpningstider for BAHA kafé og bar i Nygaardsgata 45, Fredrikstad sentrum.' },
@@ -58,7 +58,8 @@ function lagSider(P) {
   const tider = (stor = false) => {
     const ap = I.apningstider;
     if (ap.bekreftet) {
-      return `<table class="tider${stor ? ' tider--stor' : ''}"><tbody>${ap.uke.map((d) => `<tr><th scope="row">${e(d.dag)}</th><td>${d.fra ? `${e(d.fra)}–${e(d.til)}` : 'Stengt'}</td></tr>`).join('')}</tbody></table>`;
+      return `<table class="tider tider--uke${stor ? ' tider--stor' : ''}"><thead><tr><th scope="col">Dag</th><th scope="col">Kafé</th><th scope="col">Bar</th></tr></thead><tbody>${ap.uke.map((d) => `<tr><th scope="row">${e(d.dag)}</th><td>${d.kafe ? e(d.kafe) : 'Stengt'}</td><td>${d.bar ? e(d.bar) : '–'}</td></tr>`).join('')}</tbody></table>
+      ${ap.merknad ? `<p class="liten">${e(ap.merknad)}</p>` : ''}`;
     }
     return `<dl class="tider${stor ? ' tider--stor' : ''}">${ap.kort.map((t) => `<div><dt>${e(t.navn)}</dt><dd>${e(t.tid)}</dd></div>`).join('')}</dl>
       <p class="liten">${e(ap.merknad)}${P.forh ? ' ' + mangler('Ukeoversikten') : ''}</p>`;
@@ -127,9 +128,9 @@ function lagSider(P) {
     <div class="ramme stemning__rutenett">
       <figure class="stemning__bilde gullramme">${bilde('dag', { sizes: '(min-width: 900px) 55vw, 100vw' })}</figure>
       <div class="stemning__tekst">
-        <p class="klokke"><span>til</span> 17</p>
+        <p class="klokke">09<span>til</span>19</p>
         <h2 id="dag-t">Kafé</h2>
-        <p>Kaffe, te og bakst, med mat og desserter fra eget kjøkken. Egen kokk og baker lager alt fra bunnen. Sett deg i en fløyelsstol ved vinduet og bli så lenge du vil.</p>
+        <p>Hver dag fra 09 til 19. Kaffe, te og bakst, med mat og desserter fra eget kjøkken. Egen kokk og baker lager alt fra bunnen. Sett deg i en fløyelsstol ved vinduet og bli så lenge du vil.</p>
         <a class="lenke" ${L('/meny/#kafe')}>Se kafémenyen ${pil}</a>
       </div>
     </div>
@@ -139,9 +140,9 @@ function lagSider(P) {
     <div class="ramme stemning__rutenett stemning__rutenett--snu">
       <figure class="stemning__bilde gullramme">${bilde('kveld', { sizes: '(min-width: 900px) 45vw, 100vw' })}</figure>
       <div class="stemning__tekst">
-        <p class="klokke"><span>fra</span> 17</p>
+        <p class="klokke">20<span>til</span>03</p>
         <h2 id="kveld-t">Bar</h2>
-        <p>Onsdag til lørdag tenner vi lysene og blir bar. Cocktails, vin og øl, og et ordentlig alkoholfritt utvalg.</p>
+        <p>Onsdag til lørdag fra kl. 20 tenner vi lysene og blir bar, helt til kl. 03. Cocktails, vin og øl, og et ordentlig alkoholfritt utvalg.</p>
         <a class="lenke" ${L('/meny/#bar')}>Se drikkekartet ${pil}</a>
       </div>
     </div>
@@ -185,7 +186,7 @@ function lagSider(P) {
         <p class="stor">${e(K.gate)}, ${e(K.sted)}</p>
         <p>${e(K.veibeskrivelse)}</p>
         <div class="knapper"><a class="knapp knapp--gull" href="${e(K.kartlenke)}">Veibeskrivelse</a><a class="knapp knapp--linje" ${L('/besok/')}>Åpningstider</a></div>
-        <h3 class="smal">Åpningstider</h3>${tider()}
+        <h3 class="smal">Åpningstider</h3><dl class="tider">${I.apningstider.kort.map((t) => `<div><dt>${e(t.navn)}</dt><dd>${e(t.tid)}</dd></div>`).join('')}</dl>
       </div>
     </div>
   </section>`;
@@ -199,7 +200,7 @@ function lagSider(P) {
     </li>`;
   const M = I.meny;
   s.meny = `
-  ${sidehode('Meny', 'Kafé til kl. 17. Bar fra kl. 17, onsdag til lørdag. Priser i kroner.')}
+  ${sidehode('Meny', 'Kafé hver dag 09–19. Bar onsdag til lørdag 20–03. Priser i kroner.')}
   ${(!M.eksempel || P.forh) ? `<nav class="faner" aria-label="Velg meny"><div class="ramme faner__indre">${M.seksjoner.map((x) => `<a ${L(`/meny/#${x.id}`)} data-fane="${x.id}">${e(x.tittel)}<span>${e(x.tid)}</span></a>`).join('')}</div></nav>` : ''}
   ${M.eksempel && P.forh ? `<div class="ramme"><p class="eksempelinfo">Varene og prisene under viser bare hvordan menyen blir seende ut. Dagens nettside har ingen bekreftet meny ennå, så de må byttes med BAHAs egne.</p></div>` : ''}
   ${M.eksempel && !P.forh ? `<div class="ramme"><p class="eksempelinfo">Menyen kommer snart.</p></div>` : ''}
@@ -271,7 +272,7 @@ function lagSider(P) {
   ${sidehode('Om BAHA', 'Kafé og bar i Nygaardsgata 45 i Fredrikstad.', 'servering')}
   <section class="band"><div class="ramme to-kol">
     <div class="brodtekst">
-      <p class="ingress">BAHA er kafé og bar i hovedgata i Fredrikstad sentrum. Kafé fram til klokken 17, og bar fra klokken 17 onsdag til lørdag.</p>
+      <p class="ingress">BAHA er kafé og bar i hovedgata i Fredrikstad sentrum. Kafé hver dag fra 09 til 19, og bar onsdag til lørdag fra 20 til 03.</p>
       <p>Egen kokk og baker lager all mat og alle desserter fra bunnen. Etter hvert blir det også DJ og dansegulv i helgene.</p>
       <p>BAHA drives av Bahareh Letnes, som også driver Grand Bar i Halden. God service, trygghet og ansvarlig servering kommer først.</p>
       <div class="knapper"><a class="knapp knapp--gull" ${L('/bord-og-selskap/#skjema')}>Bestill bord</a><a class="knapp knapp--linje" ${L('/meny/')}>Se menyen</a></div>
@@ -363,7 +364,6 @@ function lagSider(P) {
   ${sidehode('Dette må avklares', 'Før nettsiden publiseres, trenger vi disse opplysningene fra BAHA. Alt legges inn i én fil (innhold/innhold.json).')}
   <section class="band"><div class="ramme smalt brodtekst">
     <ol class="sjekk">
-      <li><strong>Åpningstider for hele uka.</strong> I dag står bare «Kafé til kl. 17» og «Bar onsdag til lørdag fra kl. 17». Hvilke dager er kafeen åpen, når åpner den, og når stenger baren?</li>
       <li><strong>Menyen.</strong> Varer, priser og allergener. Varene i forhåndsvisningen er eksempler.</li>
       <li><strong>Telefon, e-post og Instagram.</strong> Feltene er tomme på dagens side.</li>
       <li><strong>Aldersgrense i baren,</strong> og eventuelt informasjon om inngang og garderobe.</li>
@@ -394,15 +394,15 @@ function ramme(P, innhold, side) {
   const v = { css: hash('src/stil.css'), js: hash('src/side.js') };
   const ap = I.apningstider;
   const ld = {
-    '@context': 'https://schema.org', '@type': 'BarOrPub', '@id': `${DOMENE}/#sted`, name: 'BAHA', description: 'Kafé på dagen og bar fra kl. 17 i Nygaardsgata 45, Fredrikstad.',
+    '@context': 'https://schema.org', '@type': 'BarOrPub', '@id': `${DOMENE}/#sted`, name: 'BAHA', description: 'Kafé hver dag 09–19 og bar onsdag til lørdag 20–03 i Nygaardsgata 45, Fredrikstad.',
     url: `${DOMENE}/`, image: `${DOMENE}/logo/og-image.jpg`, logo: `${DOMENE}/logo/baha-logo.png`, servesCuisine: 'Kafé', acceptsReservations: true, hasMenu: `${DOMENE}/meny/`,
     address: { '@type': 'PostalAddress', streetAddress: I.kontakt.gate, postalCode: I.kontakt.postnr, addressLocality: I.kontakt.sted, addressCountry: 'NO' },
     geo: { '@type': 'GeoCoordinates', latitude: I.kontakt.breddegrad, longitude: I.kontakt.lengdegrad },
     ...(I.kontakt.telefon ? { telephone: I.kontakt.telefon } : {}),
     ...(I.kontakt.instagram ? { sameAs: [`https://www.instagram.com/${I.kontakt.instagram.replace('@', '')}/`] } : {}),
-    ...(ap.bekreftet ? { openingHoursSpecification: ap.uke.filter((d) => d.fra).map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][ap.uke.indexOf(d)]}`, opens: d.fra, closes: d.til })) } : {}),
+    ...(ap.bekreftet ? { openingHoursSpecification: ap.uke.flatMap((d, i) => ['kafe', 'bar'].filter((k) => d[k]).map((k) => { const [fra, til] = d[k].split('–').map((x) => (x.includes(':') ? x : `${x.padStart(2, '0')}:00`)); return { '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][i]}`, opens: fra, closes: til }; })) } : {}),
   };
-  const tittel = P.forh ? 'BAHA – forhåndsvisning av nytt design' : side.tittel;
+  const tittel = P.forh ? 'BAHA – forslag til ny nettside' : side.tittel;
   const sti = side?.sti || '/';
   return `<!doctype html>
 <html lang="nb">
@@ -427,7 +427,7 @@ ${!P.forh && (side.id === 'forside' || side.id === 'besok') ? `<script type="app
 </head>
 <body data-side="${P.forh ? 'forside' : side.id}"${P.forh ? ' data-modus="forhandsvisning"' : ''}>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
-${P.forh ? `<p class="forhbanner">Forhåndsvisning av nytt design, ikke publisert. Merket innhold er eksempler. <a href="#avklaringer">Se hva som må avklares</a></p>` : ''}
+${P.forh ? `<p class="forhbanner">Forslag til ny nettside for BAHA. Ikke publisert. Merket innhold er eksempler. <a href="#avklaringer">Se hva som må avklares</a></p>` : ''}
 <header class="topp">
   <div class="topp__indre">
     <a class="merke" ${L('/')} aria-label="BAHA, til forsiden"${!P.forh && side.id === 'forside' ? ' aria-current="page"' : ''}>

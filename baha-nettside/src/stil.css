@@ -150,7 +150,7 @@ p { margin: 0 0 1em; }
 .stemning__bilde { aspect-ratio: 4 / 5; margin-right: 14px; }
 .stemning__tekst p:not(.klokke) { max-width: 30em; }
 .klokke { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font: 400 clamp(64px, 9vw, 120px)/.9 var(--serif); color: var(--gull); }
-.klokke span { font: 700 15px/1 var(--sans); letter-spacing: .04em; color: var(--demp); }
+.klokke span { align-self: center; font: 700 15px/1 var(--sans); letter-spacing: .04em; color: var(--demp); }
 .klokke--liten { font: 700 15px/1.4 var(--sans); color: var(--gull); margin-bottom: 12px; display: block; }
 @media (min-width: 900px) {
   .stemning__rutenett { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(48px, 7vw, 112px); }
@@ -201,6 +201,10 @@ p { margin: 0 0 1em; }
 .tider dt, .tider th { font-weight: 700; text-align: left; }
 .tider dd, .tider td { margin: 0; text-align: right; white-space: nowrap; }
 .tider--bunn div { padding: 6px 0; }
+.tider--uke tr { display: grid; grid-template-columns: minmax(5.5em, 1fr) auto auto; gap: 16px; }
+.tider--uke td, .tider--uke thead th { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.tider--uke thead th { font-size: 14px; color: var(--gull); }
+.tider--uke thead th:first-child { text-align: left; }
 .kontaktliste { list-style: none; margin: 0 0 16px; padding: 0; }
 .kontaktliste li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linje); }
 .kl { font-weight: 700; }
