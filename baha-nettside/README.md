@@ -42,4 +42,4 @@ Skjemaene sender som i dag: JSON med `POST` til `/api/foresporsel` (type, dato, 
 
 ## Skrifter
 
-Marcellus (overskrifter) og Mulish (tekst) ligger på egen server i `public/fonter/` (SIL Open Font License). Ingen tredjepart ser besøket.
+Cormorant Garamond (overskrifter og tall) og Mulish (tekst) ligger på egen server i `public/fonter/` (SIL Open Font License). Ingen tredjepart ser besøket.

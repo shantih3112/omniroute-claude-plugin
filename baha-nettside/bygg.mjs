@@ -421,7 +421,7 @@ ${P.forh ? '<meta name="claude:search" content="Klikkbar forhåndsvisning av en 
 <link rel="icon" href="${A('favicon.ico')}" sizes="48x48">
 <link rel="icon" href="${A('favicon-32.png')}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="${A('logo/apple-touch-icon.png')}">
-<link rel="preload" href="${A('fonter/marcellus.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${A('fonter/cormorant.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${A('fonter/mulish.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${A('stil.css')}?v=${v.css}">
 ${!P.forh && (side.id === 'forside' || side.id === 'besok') ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
