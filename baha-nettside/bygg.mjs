@@ -68,6 +68,7 @@ function lagSider(P) {
   const kontaktlinjer = () => `
     <ul class="kontaktliste">
       <li><span class="kl">Adresse</span><span>${adresse}</span></li>
+      ${K.kontaktperson ? `<li><span class="kl">Kontakt</span><span>${e(K.kontaktperson)}</span></li>` : ''}
       <li><span class="kl">Telefon</span>${K.telefon ? `<a href="tel:${e(K.telefon.replace(/\s/g, ''))}">${e(K.telefon)}</a>` : mangler('Telefon')}</li>
       <li><span class="kl">E-post</span>${K.epost ? `<a href="mailto:${e(K.epost)}">${e(K.epost)}</a>` : mangler('E-post')}</li>
       <li><span class="kl">Instagram</span>${K.instagram ? `<a href="https://www.instagram.com/${e(K.instagram.replace('@', ''))}/">@${e(K.instagram.replace('@', ''))}</a>` : mangler('Instagram')}</li>
@@ -365,7 +366,7 @@ function lagSider(P) {
   <section class="band"><div class="ramme smalt brodtekst">
     <ol class="sjekk">
       <li><strong>Menyen.</strong> Varer, priser og allergener. Varene i forhåndsvisningen er eksempler.</li>
-      <li><strong>Telefon, e-post og Instagram.</strong> Feltene er tomme på dagens side.</li>
+      <li><strong>E-post og Instagram.</strong> Feltene er tomme på dagens side. Telefon er lagt inn.</li>
       <li><strong>Aldersgrense i baren,</strong> og eventuelt informasjon om inngang og garderobe.</li>
       <li><strong>Julebord:</strong> pris per person, hvor mange dere har plass til, og siste dato i år.</li>
       <li><strong>Bilder.</strong> Fire stemningsbilder (kaffekopp, stearinlys, diskokule, plate) er merket som plassholdere. Egne bilder fra baren om kvelden og fra en DJ-kveld vil løfte siden mest. Flere av dagens foto har julepynt og bør suppleres med bilder uten.</li>
@@ -446,7 +447,7 @@ ${P.forh ? `<p class="forhbanner">Forslag til ny nettside for BAHA. Ikke publise
   </ul></nav>
   <div class="mobilmeny__fot">
     <a class="knapp knapp--gull knapp--bred" ${L('/bord-og-selskap/#skjema')}>Bestill bord</a>
-    <p>${e(I.kontakt.gate)}, ${e(I.kontakt.sted)}<br><a href="${e(I.kontakt.kartlenke)}">Veibeskrivelse</a></p>
+    <p>${e(I.kontakt.gate)}, ${e(I.kontakt.sted)}<br><a href="${e(I.kontakt.kartlenke)}">Veibeskrivelse</a>${I.kontakt.telefon ? `<br>Telefon <a href="tel:${e(I.kontakt.telefon.replace(/\s/g, ''))}">${e(I.kontakt.telefon)}</a>` : ''}</p>
   </div>
 </div>
 <main id="innhold" tabindex="-1">
@@ -456,7 +457,7 @@ ${innhold}
   <div class="ramme bunn__rutenett">
     <div class="bunn__merke">
       <img src="${A('logo/baha-logo-mork.webp')}" width="821" height="291" alt="BAHA kafé og bar" loading="lazy">
-      <p>${e(I.kontakt.gate)}, ${e(I.kontakt.postnr)} ${e(I.kontakt.sted)}<br><a href="${e(I.kontakt.kartlenke)}">Veibeskrivelse</a></p>
+      <p>${e(I.kontakt.gate)}, ${e(I.kontakt.postnr)} ${e(I.kontakt.sted)}<br><a href="${e(I.kontakt.kartlenke)}">Veibeskrivelse</a>${I.kontakt.telefon ? `<br>Telefon <a href="tel:${e(I.kontakt.telefon.replace(/\s/g, ''))}">${e(I.kontakt.telefon)}</a>` : ''}</p>
     </div>
     <nav aria-label="Bunnmeny"><h2 class="bunn__t">Sider</h2><ul>${['meny', 'hva-skjer', 'bord-og-selskap', 'besok', 'om', 'kontakt'].map((id) => { const s = SIDER.find((x) => x.id === id); return `<li><a ${L(s.sti)}>${e(s.navn)}</a></li>`; }).join('')}</ul></nav>
     <div><h2 class="bunn__t">Åpningstider</h2><dl class="tider tider--bunn">${ap.kort.map((t) => `<div><dt>${e(t.navn)}</dt><dd>${e(t.tid)}</dd></div>`).join('')}</dl></div>
