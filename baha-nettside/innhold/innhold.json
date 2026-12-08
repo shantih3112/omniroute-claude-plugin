@@ -1,0 +1,155 @@
+{
+  "_lesmeg": "All tekst som endres ofte ligger her. Endre, kjør «node bygg.mjs», og last opp mappen dist/. Tomme felt (\"\") vises ikke på nettsiden.",
+
+  "kontakt": {
+    "navn": "BAHA",
+    "firma": "BAHA FREDRIKSTAD AS",
+    "orgnr": "829 035 502",
+    "gate": "Nygaardsgata 45",
+    "postnr": "1607",
+    "sted": "Fredrikstad",
+    "veibeskrivelse": "Midt i sentrum, i lokalet der Choco Loco holdt til.",
+    "kartlenke": "https://www.google.com/maps/dir/?api=1&destination=Nygaardsgata+45%2C+1607+Fredrikstad",
+    "breddegrad": 59.212617,
+    "lengdegrad": 10.937888,
+    "telefon": "",
+    "epost": "",
+    "instagram": ""
+  },
+
+  "apningstider": {
+    "_lesmeg": "Når ukeoversikten er bekreftet: fyll ut «uke» med sju dager og sett «bekreftet» til true. Da vises tabellen, og tidene legges inn for Google.",
+    "bekreftet": false,
+    "kort": [
+      { "navn": "Kafé", "tid": "til kl. 17" },
+      { "navn": "Bar", "tid": "onsdag til lørdag fra kl. 17" }
+    ],
+    "merknad": "Fullstendige åpningstider kommer snart.",
+    "uke": [
+      { "dag": "Mandag", "kode": "Mo", "fra": "", "til": "" },
+      { "dag": "Tirsdag", "kode": "Tu", "fra": "", "til": "" },
+      { "dag": "Onsdag", "kode": "We", "fra": "", "til": "" },
+      { "dag": "Torsdag", "kode": "Th", "fra": "", "til": "" },
+      { "dag": "Fredag", "kode": "Fr", "fra": "", "til": "" },
+      { "dag": "Lørdag", "kode": "Sa", "fra": "", "til": "" },
+      { "dag": "Søndag", "kode": "Su", "fra": "", "til": "" }
+    ]
+  },
+
+  "tekster": {
+    "aldersgrense": "",
+    "garderobe": "",
+    "inngang": "",
+    "julebord_pris": "",
+    "julebord_kapasitet": ""
+  },
+
+  "arrangementer": [
+    {
+      "fra": "2026-11-15",
+      "til": "2026-12-23",
+      "dato_tekst": "Desember",
+      "tittel": "Jul på BAHA",
+      "tekst": "Vi tar imot julebord og selskaper. Send dato og antall gjester, så får du svar med pris og hvor mange vi har plass til.",
+      "lenketekst": "Send julebordforespørsel",
+      "lenke": "/bord-og-selskap/?type=Julebord#skjema"
+    }
+  ],
+
+  "kommer": [
+    {
+      "tittel": "DJ og dansegulv",
+      "tekst": "I helgene, senere på kvelden. Vi sier fra her når det starter."
+    }
+  ],
+
+  "meny": {
+    "_lesmeg": "«eksempel»: true betyr at varene under bare viser oppsettet. Bytt ut med ekte varer, priser og allergener, og sett «eksempel» til false.",
+    "eksempel": true,
+    "allergener_info": "Har du allergier, si fra når du bestiller. Allergenene står under hver rett, og personalet kan svare på spørsmål.",
+    "seksjoner": [
+      {
+        "id": "kafe",
+        "tittel": "Kafé",
+        "tid": "Til kl. 17",
+        "ingress": "Kaffe, te og bakst, og mat og desserter fra eget kjøkken.",
+        "grupper": [
+          {
+            "tittel": "Kaffe og te",
+            "varer": [
+              { "navn": "Espresso", "pris": "38", "allergener": [] },
+              { "navn": "Cappuccino", "pris": "52", "allergener": ["melk"] },
+              { "navn": "Caffè latte", "pris": "56", "beskrivelse": "Havre- eller laktosefri melk uten tillegg.", "allergener": ["melk"] },
+              { "navn": "Chai latte", "pris": "58", "allergener": ["melk"] },
+              { "navn": "Te", "pris": "42", "beskrivelse": "Spør om dagens utvalg.", "allergener": [] },
+              { "navn": "Varm sjokolade", "pris": "58", "beskrivelse": "Med krem.", "allergener": ["melk"] }
+            ]
+          },
+          {
+            "tittel": "Mat",
+            "varer": [
+              { "navn": "Smørbrød med reker", "pris": "169", "beskrivelse": "Egg, majones, sitron og dill på grovt brød.", "allergener": ["gluten", "skalldyr", "egg"] },
+              { "navn": "Smørbrød med roastbiff", "pris": "159", "beskrivelse": "Remulade, sprøstekt løk og pepperrot.", "allergener": ["gluten", "egg", "sennep"] },
+              { "navn": "Dagens salat", "pris": "149", "beskrivelse": "Spør hva kjøkkenet har laget i dag.", "allergener": [] }
+            ]
+          },
+          {
+            "tittel": "Dessert og bakst",
+            "varer": [
+              { "navn": "Sjokoladefondant", "pris": "98", "beskrivelse": "Varm, med vaniljekrem.", "allergener": ["gluten", "melk", "egg"] },
+              { "navn": "Dagens kake", "pris": "72", "allergener": ["gluten", "melk", "egg"] },
+              { "navn": "Kanelbolle", "pris": "45", "allergener": ["gluten", "melk", "egg"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bar",
+        "tittel": "Bar",
+        "tid": "Onsdag til lørdag fra kl. 17",
+        "ingress": "Cocktails, vin og øl, og et ordentlig alkoholfritt utvalg.",
+        "grupper": [
+          {
+            "tittel": "Cocktails",
+            "varer": [
+              { "navn": "Espresso martini", "pris": "159", "beskrivelse": "Vodka, kaffelikør og fersk espresso.", "allergener": [] },
+              { "navn": "Aperol spritz", "pris": "149", "allergener": [] },
+              { "navn": "Whiskey sour", "pris": "159", "beskrivelse": "Med eggehvite.", "allergener": ["egg"] }
+            ]
+          },
+          {
+            "tittel": "Øl og vin",
+            "varer": [
+              { "navn": "Pils fra fat, 0,5 l", "pris": "119", "allergener": ["gluten"] },
+              { "navn": "Husets hvitvin, glass", "pris": "135", "allergener": ["sulfitt"] },
+              { "navn": "Husets rødvin, glass", "pris": "135", "allergener": ["sulfitt"] },
+              { "navn": "Musserende, glass", "pris": "145", "allergener": ["sulfitt"] }
+            ]
+          },
+          {
+            "tittel": "Alkoholfritt",
+            "varer": [
+              { "navn": "Alkoholfri spritz", "pris": "99", "allergener": [] },
+              { "navn": "Brus og mineralvann", "pris": "45", "allergener": [] }
+            ]
+          }
+        ]
+      }
+    ],
+    "bar_merknad": "Vi serverer ansvarlig. Ta med gyldig legitimasjon."
+  },
+
+  "bilder": {
+    "_lesmeg": "Filnavn uten «-1024.webp». Legg nye bilder i public/bilder/ som navn-1024.webp (og gjerne navn-1600.webp). «plassholder»: true merker bilder som bør byttes med egne foto.",
+    "forside_mobil": { "fil": "baha-bordet-hel", "b": 1024, "h": 1365, "alt": "Gjester ved et bord med kaffe og smørbrød i grønne fløyelsstoler på BAHA", "plassholder": false },
+    "forside_bred": { "fil": "baha-bordet", "b": 1024, "h": 765, "alt": "Gjester ved et bord med kaffe og smørbrød i grønne fløyelsstoler på BAHA", "plassholder": false },
+    "dag": { "fil": "baha-servering", "b": 1024, "h": 1365, "alt": "Kaffe og smørbrød serveres ved bordet på BAHA", "plassholder": false },
+    "kveld": { "fil": "baha-kveld", "b": 1024, "h": 1820, "alt": "Fullt i lokalet en kveld på BAHA", "plassholder": false },
+    "natt": { "fil": "natt-diskokule", "b": 1024, "h": 576, "alt": "Diskokule som kaster lysstråler i et mørkt rom", "plassholder": true },
+    "detalj": { "fil": "baha-telys", "b": 1024, "h": 1820, "alt": "Telys, kopp og en liten sjokoladedessert på et marmorbord", "plassholder": false },
+    "servering": { "fil": "baha-servering2", "b": 1024, "h": 1365, "alt": "Servering ved bordene i lokalet på BAHA", "plassholder": false },
+    "kaffe": { "fil": "kafe-damp", "b": 1024, "h": 1821, "alt": "En kopp kaffe i vinduslys", "plassholder": true },
+    "bar": { "fil": "kveld-lys", "b": 1024, "h": 1540, "alt": "Et stearinlys i en messingstake", "plassholder": true },
+    "kart": { "fil": "kart", "b": 1024, "h": 640, "alt": "Kart over Fredrikstad sentrum med Nygaardsgata 45 markert", "plassholder": false }
+  }
+}
